@@ -1,11 +1,10 @@
-// Navbar Shadow on Scroll
 const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
   if (!navbar) return;
   navbar.style.boxShadow = window.scrollY > 20 ? '0 12px 35px rgba(0,0,0,.18)' : 'none';
 });
 
-// Project Category Filtering (projects.html)
+
 const filterButtons = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-grid .project-card');
 
