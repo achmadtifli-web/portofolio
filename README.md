@@ -1,24 +1,21 @@
-# Portfolio Achmad Tifli
+# Next.js template
 
-Portfolio website pribadi berbasis HTML, CSS, dan JavaScript.
+This is a Next.js template with shadcn/ui.
 
-## Halaman
-- Home (`index.html`)
-- About Me (`about.html`)
-- Projects (`projects.html`)
-- Contact (`contact.html`)
+## Adding components
 
-## Project
-- On The Go Visual Tracking — UI/UX
-- RestoMate — JavaFX + SQL
-- Smart Task Organizer — Python + Database
-- Foto Kita Blur — Python + OpenCV + MediaPipe
-- Drowsiness Detector — Python + OpenCV
-- Hand Gesture Frame — Python + OpenCV + MediaPipe
+To add components to your app, run the following command:
 
-## Kontak
-- WhatsApp: 082396292960
-- Email: tifliachmad@gmail.com
-- GitHub: achmadtifli-web
-- Instagram: @achmadtifli
-- TikTok: @lailatulcoder
+```bash
+npx shadcn@latest add button
+```
+
+This will place the ui components in the `components` directory.
+
+## Using components
+
+To use the components in your app, import them as follows:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
