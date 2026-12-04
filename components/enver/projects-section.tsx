@@ -126,24 +126,9 @@ export function ProjectsSection() {
                       >
                         {project.title}
                       </h3>
-
-                      <p className="mt-3 text-sm leading-relaxed text-white/70">
-                        {project.description}
-                      </p>
                     </div>
 
-                    <div className="mt-6 space-y-4">
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-md border border-white/10 bg-[#19191b] px-2.5 py-1 text-xs text-white/75"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
+                    <div className="mt-6">
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
