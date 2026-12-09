@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckCircle2, Loader2, Mail, MessageCircle } from "lucide-react"
+import { CheckCircle2, Loader2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -17,7 +17,6 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
 const TARGET_EMAIL = "tifliachmad@gmail.com"
-const TARGET_WHATSAPP = "6282396292960"
 
 interface ContactDialogProps {
   open: boolean
@@ -47,21 +46,6 @@ export function ContactDialog({ open, onOpenChange }: ContactDialogProps) {
       handleReset()
     }
     onOpenChange(nextOpen)
-  }
-
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`)
-    const body = encodeURIComponent(
-      `Nama: ${name}\nEmail: ${email}\nTopik: ${topic}\n\nPesan:\n${message}`
-    )
-    return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`
-  }
-
-  const buildWhatsappHref = () => {
-    const text = encodeURIComponent(
-      `Halo Achmad Tifli, saya ${name} (${email}).\nTopik: ${topic}\n\n${message}`
-    )
-    return `https://wa.me/${TARGET_WHATSAPP}?text=${text}`
   }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {

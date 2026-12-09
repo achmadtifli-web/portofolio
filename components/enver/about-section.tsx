@@ -26,8 +26,46 @@ import {
   NON_TECHNICAL_SKILLS,
   ORGANIZATIONS,
   type OrganizationItem,
+  type SkillItem,
   TECHNICAL_SKILLS,
 } from "@/lib/portfolio-data"
+
+function SkillCard({ skill }: { skill: SkillItem }) {
+  return (
+    <Tilt3D maxTilt={8} scaleOnHover={1.03}>
+      <Card className="border border-white/10 bg-[#1e1e20]/90 transition-colors hover:border-[#5454d4]/60">
+        <CardContent className="flex items-center gap-3.5 p-4">
+          {skill.logoSrc ? (
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm">
+              <img
+                src={skill.logoSrc}
+                alt={`Logo ${skill.name}`}
+                width={36}
+                height={36}
+                loading="lazy"
+                className="size-full object-contain"
+              />
+            </span>
+          ) : (
+            <span
+              className={`flex size-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${skill.accent} text-xs font-bold text-white shadow-sm`}
+            >
+              {skill.badge}
+            </span>
+          )}
+          <div className="min-w-0">
+            <strong className="block truncate text-sm font-semibold text-white">
+              {skill.name}
+            </strong>
+            <span className="block truncate text-xs text-white/60">
+              {skill.category}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
+    </Tilt3D>
+  )
+}
 
 const ABOUT_PHOTOS = [
   { src: "/about/about-1.jpg", alt: "Achmad Tifli mengenakan almamater Unhas" },
@@ -250,38 +288,7 @@ export function AboutSection() {
             >
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                 {TECHNICAL_SKILLS.map((skill) => (
-                  <Tilt3D key={skill.name} maxTilt={8} scaleOnHover={1.03}>
-                    <Card className="border border-white/10 bg-[#1e1e20]/90 transition-colors hover:border-[#5454d4]/60">
-                      <CardContent className="flex items-center gap-3.5 p-4">
-                        {skill.logoSrc ? (
-                          <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 shadow-sm">
-                            <img
-                              src={skill.logoSrc}
-                              alt={`Logo ${skill.name}`}
-                              width={36}
-                              height={36}
-                              loading="lazy"
-                              className="size-full object-contain"
-                            />
-                          </span>
-                        ) : (
-                          <span
-                            className={`flex size-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${skill.accent} text-xs font-bold text-white shadow-sm`}
-                          >
-                            {skill.badge}
-                          </span>
-                        )}
-                        <div className="min-w-0">
-                          <strong className="block truncate text-sm font-semibold text-white">
-                            {skill.name}
-                          </strong>
-                          <span className="block truncate text-xs text-white/60">
-                            {skill.category}
-                          </span>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Tilt3D>
+                  <SkillCard key={skill.name} skill={skill} />
                 ))}
               </div>
             </motion.div>
@@ -303,30 +310,7 @@ export function AboutSection() {
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {NON_TECHNICAL_SKILLS.map((skill) => (
-                  <Tilt3D key={skill.name} maxTilt={8} scaleOnHover={1.03}>
-                    <Card className="border border-white/10 bg-[#1e1e20]/90 transition-colors hover:border-[#5454d4]/60">
-                      <CardContent className="flex items-center gap-3.5 p-4">
-                        <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm">
-                          <img
-                            src={skill.logoSrc}
-                            alt={`Logo ${skill.name}`}
-                            width={38}
-                            height={38}
-                            loading="lazy"
-                            className="size-full object-contain"
-                          />
-                        </span>
-                        <div>
-                          <strong className="block text-sm font-semibold text-white">
-                            {skill.name}
-                          </strong>
-                          <span className="block text-xs text-white/60">
-                            {skill.category}
-                          </span>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Tilt3D>
+                  <SkillCard key={skill.name} skill={skill} />
                 ))}
               </div>
             </motion.div>
