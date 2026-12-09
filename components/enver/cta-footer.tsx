@@ -20,7 +20,7 @@ export function CtaAndFooter({ onOpenContact }: CtaAndFooterProps) {
       {/* Quote & Direction + Collaboration CTA */}
       <SectionReveal
         id="contact"
-        className="relative w-full bg-[#1e1e20]/50 py-20 lg:py-28"
+        className="relative z-10 w-full bg-[#1e1e20]/50 py-20 lg:py-28"
       >
         <img
           src="/assets/add.svg"
@@ -128,7 +128,7 @@ export function CtaAndFooter({ onOpenContact }: CtaAndFooterProps) {
       </SectionReveal>
 
       {/* Footer */}
-      <footer className="mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:px-[120px]">
+      <footer className="relative z-10 mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:px-[120px]">
         <Separator className="mb-10 bg-white/10" />
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <a
