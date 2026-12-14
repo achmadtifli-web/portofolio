@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ZoomIn } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
+import { MediaOrbitalDeck } from "@/components/enver/media-orbital-deck"
 import {
   Reveal3D,
   Stagger3DGrid,
@@ -11,21 +11,12 @@ import {
   Tilt3D,
 } from "@/components/motion/reveal-3d"
 import { SectionReveal } from "@/components/motion/section-reveal"
-import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   EDUCATION,
   NON_TECHNICAL_SKILLS,
   ORGANIZATIONS,
-  type OrganizationItem,
   type SkillItem,
   TECHNICAL_SKILLS,
 } from "@/lib/portfolio-data"
@@ -43,7 +34,7 @@ function SkillCard({ skill }: { skill: SkillItem }) {
                 width={36}
                 height={36}
                 loading="lazy"
-                className="size-full object-contain"
+                className="size-full rounded object-contain"
               />
             </span>
           ) : (
@@ -74,9 +65,6 @@ const ABOUT_PHOTOS = [
 ] as const
 
 export function AboutSection() {
-  const [selectedOrg, setSelectedOrg] = React.useState<OrganizationItem | null>(
-    null
-  )
   const [aboutPhotoIdx, setAboutPhotoIdx] = React.useState(0)
   const [skillTab, setSkillTab] = React.useState<"technical" | "soft">(
     "technical"
@@ -322,92 +310,21 @@ export function AboutSection() {
       <div className="mt-20">
         <Reveal3D>
           <p className="text-xs font-semibold tracking-[0.14em] text-[#8b8bff] uppercase">
-            ORGANIZATION EXPERIENCE
+            ORGANIZATION EXPERIENCE (01–
+            {String(ORGANIZATIONS.length).padStart(2, "0")})
           </p>
           <h3 className="font-display mt-2 text-3xl font-bold text-white sm:text-4xl">
             Pengalaman organisasi.
           </h3>
         </Reveal3D>
 
-        <Stagger3DGrid className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {ORGANIZATIONS.map((org) => (
-            <Stagger3DItem key={org.number} className="h-full">
-              <Tilt3D maxTilt={8} scaleOnHover={1.03} className="h-full">
-                <Card className="group h-full overflow-hidden border border-white/10 bg-[#1e1e20] p-0 transition-colors hover:border-[#5454d4]/60">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedOrg(org)}
-                    aria-label={`Lihat dokumentasi ${org.title}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden bg-[#19191b] text-left focus-visible:ring-2 focus-visible:ring-[#5454d4] focus-visible:outline-none"
-                  >
-                    <img
-                      src={org.imageSrc}
-                      alt={org.imageAlt}
-                      width={480}
-                      height={300}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-3 left-3 rounded-md bg-[#19191b]/85 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm">
-                      {org.number}
-                    </span>
-                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-[#19191b]/85 px-2.5 py-1 text-xs font-medium text-white opacity-90 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                      <ZoomIn className="size-3.5" aria-hidden="true" />
-                      Lihat Bukti
-                    </span>
-                  </button>
-                  <CardContent className="p-6">
-                    <h4 className="text-lg font-bold text-white">
-                      {org.title}
-                    </h4>
-                    <p className="mt-2 text-sm leading-relaxed text-white/70">
-                      {org.description}
-                    </p>
-                    <Badge
-                      variant="secondary"
-                      className="mt-4 bg-[#5454d4]/15 text-[#9c9cff] hover:bg-[#5454d4]/25"
-                    >
-                      {org.tag}
-                    </Badge>
-                  </CardContent>
-                </Card>
-              </Tilt3D>
-            </Stagger3DItem>
-          ))}
-        </Stagger3DGrid>
+        <MediaOrbitalDeck
+          items={ORGANIZATIONS}
+          labelPrefix="Organisasi"
+          dialogPrefix="Organisasi"
+          imageClassName="object-top"
+        />
       </div>
-
-      {/* Organization Proof Dialog */}
-      <Dialog
-        open={selectedOrg !== null}
-        onOpenChange={(open) => {
-          if (!open) setSelectedOrg(null)
-        }}
-      >
-        <DialogContent className="border-white/15 bg-[#1e1e20] text-white sm:max-w-[680px]">
-          {selectedOrg && (
-            <>
-              <DialogHeader>
-                <DialogTitle className="font-display text-xl font-bold text-white">
-                  {selectedOrg.title}
-                </DialogTitle>
-                <DialogDescription className="text-white/75">
-                  {selectedOrg.description}
-                </DialogDescription>
-              </DialogHeader>
-              <div className="mt-2 overflow-hidden rounded-xl border border-white/10 bg-[#19191b]">
-                <img
-                  src={selectedOrg.imageSrc}
-                  alt={selectedOrg.imageAlt}
-                  width={800}
-                  height={520}
-                  className="max-h-[70vh] w-full object-contain"
-                />
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
     </SectionReveal>
   )
 }
