@@ -102,12 +102,13 @@ export function OrbitalFanDeck<T extends OrbitalDeckItem>({
           const delta = normalizeDelta(idx - activeIndex, total)
           const absDelta = Math.abs(delta)
           const isCenter = delta === 0
+          const maxVisibleDelta = total === 4 ? 1.5 : 2.5
           const angleDeg = delta * STEP_ANGLE_DEG
           const angleRad = (angleDeg * Math.PI) / 180
           const x = Math.sin(angleRad) * ORBIT_RADIUS
           const y = (1 - Math.cos(angleRad)) * ORBIT_RADIUS
           const scale = isCenter ? 1 : Math.max(0.86, 1 - absDelta * 0.05)
-          const opacity = absDelta > 2.5 ? 0 : 1
+          const opacity = absDelta > maxVisibleDelta ? 0 : 1
 
           return (
             <motion.div
@@ -127,7 +128,7 @@ export function OrbitalFanDeck<T extends OrbitalDeckItem>({
                 "absolute top-4 select-none",
                 cardSizeClassName,
                 isCenter ? "cursor-default" : "cursor-pointer",
-                absDelta > 2.5 && "pointer-events-none"
+                absDelta > maxVisibleDelta && "pointer-events-none"
               )}
             >
               {renderCard(item, {
