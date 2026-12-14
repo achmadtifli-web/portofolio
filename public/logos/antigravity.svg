@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ag-bg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ag-main" x1="16" y1="50" x2="48" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#5454D4"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="ag-accent" x1="22" y1="36" x2="42" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ag-bg)"/>
+  <!-- Levitating Orbital Ring -->
+  <ellipse
+    cx="32"
+    cy="40"
+    rx="20"
+    ry="6.5"
+    transform="rotate(-14 32 40)"
+    stroke="#38BDF8"
+    stroke-opacity="0.45"
+    stroke-width="2"
+  />
+  <!-- Antigravity Rising "A" Delta Silhouette -->
+  <path
+    d="M32 11C33.8 11 35.1 12.1 35.9 13.7L49.2 44.5C49.9 46.2 48.6 48 46.8 48H41.4C40 48 38.8 47.1 38.3 45.8L34.7 36.5H29.3L25.7 45.8C25.2 47.1 24 48 22.6 48H17.2C15.4 48 14.1 46.2 14.8 44.5L28.1 13.7C28.9 12.1 30.2 11 32 11ZM32 21.8L28.2 31.6H35.8L32 21.8Z"
+    fill="url(#ag-main)"
+  />
+  <!-- Floating Zero-Gravity Core Spark -->
+  <circle cx="32" cy="40.5" r="3.4" fill="url(#ag-accent)"/>
+  <circle cx="48.5" cy="18.5" r="2.2" fill="#38BDF8"/>
+</svg>

@@ -4,6 +4,7 @@ import * as React from "react"
 import { motion } from "motion/react"
 import { Tilt3D } from "@/components/motion/reveal-3d"
 import { Button } from "@/components/ui/button"
+import { ACHIEVEMENTS, PROJECTS } from "@/lib/portfolio-data"
 
 interface HeroSectionProps {
   onOpenContact: () => void
@@ -104,13 +105,13 @@ export function HeroSection({ onOpenContact }: HeroSectionProps) {
             </div>
             <div>
               <strong className="font-display block text-2xl font-bold text-white sm:text-3xl">
-                07
+                {String(PROJECTS.length).padStart(2, "0")}
               </strong>
               <span className="text-sm text-white/65">Projects</span>
             </div>
             <div>
               <strong className="font-display block text-2xl font-bold text-white sm:text-3xl">
-                10
+                {String(ACHIEVEMENTS.length).padStart(2, "0")}
               </strong>
               <span className="text-sm text-white/65">Achievements</span>
             </div>

@@ -58,6 +58,8 @@ export const TECHNICAL_SKILLS: SkillItem[] = [
   { name: "Canva", category: "Visual Design", badge: "CN", accent: "from-[#00c4cc] to-[#06b6d4]", logoSrc: "/logos/canva.jpg" },
   { name: "Claude AI", category: "AI Productivity", badge: "AI", accent: "from-[#d97757] to-[#f59e0b]", logoSrc: "/logos/claude.jpg" },
   { name: "Microsoft Office", category: "Productivity", badge: "OF", accent: "from-[#d83b01] to-[#ea3e23]", logoSrc: "/logos/office.jpg" },
+  { name: "Visual Studio Code", category: "Code Editor", badge: "VS", accent: "from-[#007acc] to-[#23a9f2]", logoSrc: "/logos/vscode.png" },
+  { name: "Antigravity", category: "AI Coding IDE", badge: "AG", accent: "from-[#38bdf8] to-[#a855f7]", logoSrc: "/logos/antigravity.svg" },
 ]
 
 export const NON_TECHNICAL_SKILLS: SkillItem[] = [
@@ -131,6 +133,48 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Design Antarmuka yang berfungsi untuk menghubungkan antar penyedia jasa dan pengguna jasa melalui aplikasi yang dibuat untuk kompetisi UI/UX Nasional IFest UNTAD.",
     tags: ["UI/UX Design", "Figma", "Marketplace", "IFest UNTAD"],
+  },
+  {
+    number: "08",
+    title: "Academyya",
+    category: "software",
+    categoryLabel: "Web App",
+    description:
+      "Aplikasi Learning Management System (LMS) berbasis web yang dibangun dengan Next.js (App Router) dan PostgreSQL (pg, raw SQL terparameter tanpa ORM). Platform ini mendukung pembelajaran terstruktur untuk tiga peran pengguna (Student, Teacher, dan Admin), lengkap dengan pelacakan progres materi, forum diskusi, notifikasi in-app, serta penerbitan dan verifikasi sertifikat digital.",
+    tags: ["Next.js", "React", "Tailwind CSS", "PostgreSQL", "JWT"],
+  },
+  {
+    number: "09",
+    title: "FreshStock",
+    category: "software",
+    categoryLabel: "Web App",
+    description:
+      "Aplikasi web operasional untuk UMKM makanan dan minuman yang dibangun dengan Next.js (App Router) dan PostgreSQL (pg, raw SQL terparameter tanpa ORM). Platform ini menghubungkan etalase katalog publik dengan sistem manajemen stok berbasis batch & tanggal kedaluwarsa (FEFO — First Expired, First Out), kasir POS multi-kasir dengan Manajemen Shift & Blind Cash Reconciliation, serta audit log pergerakan stok dan transaksi.",
+    tags: ["Next.js", "React", "Tailwind CSS", "PostgreSQL", "Auth"],
+  },
+  {
+    number: "10",
+    title: "Vexora",
+    category: "software",
+    categoryLabel: "Web App",
+    description:
+      "Sistem informasi manajemen inventaris dan pemeliharaan peralatan laboratorium berbasis web yang dibangun dengan Next.js 16 (App Router & Turbopack), React 19, Tailwind CSS v4, dan PostgreSQL (pg connection pool dengan transaksi SQL eksplisit). Mengintegrasikan registrasi aset, kategorisasi & pelacakan lokasi, alur peminjaman-pengembalian per item, penjadwalan pemeliharaan berkala, pelaporan kerusakan, notifikasi jadwal, serta dashboard dan laporan aset terpadu.",
+    tags: [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS v4",
+      "PostgreSQL",
+      "SQL Transactions",
+    ],
+  },
+  {
+    number: "11",
+    title: "Particle Gesture",
+    category: "vision",
+    categoryLabel: "Computer Vision",
+    description:
+      "Program computer vision yang mendeteksi beberapa gestur tangan secara real-time melalui kamera dan mengubahnya menjadi formasi serta animasi partikel interaktif.",
+    tags: ["Python", "OpenCV", "MediaPipe", "Pygame"],
   },
 ]
 
@@ -254,6 +298,16 @@ export const ORGANIZATIONS: OrganizationItem[] = [
     tag: "Asisten / Mentor • Tim SAINS",
     imageSrc: "/legacy-assets/org-tim-sains-1.png",
     imageAlt: "Dokumentasi Tim SAINS Unhas - PKKMB Unhas 2026",
+  },
+  {
+    number: "04",
+    title: "UKM PSQ Unhas — Anggota",
+    description:
+      "Lolos Open Recruitment dan resmi menjadi Anggota Unit Kegiatan Mahasiswa Pengembangan Seni Al-Qur'an (UKM PSQ) Universitas Hasanuddin tahun 2026. Berperan aktif dalam pengembangan minat, bakat seni Al-Qur'an, serta kegiatan dakwah dan pembinaan bersama mahasiswa lintas fakultas di Unhas.",
+    tag: "Tahun 2026 • Anggota UKM",
+    imageSrc: "/legacy-assets/org-psq-unhas-1.jpg",
+    imageAlt:
+      "Surat Keputusan Open Recruitment UKM PSQ Unhas 2026 - Achmad Tifli dinyatakan LULUS",
   },
 ]
 
